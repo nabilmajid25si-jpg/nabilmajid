@@ -2,6 +2,12 @@
 <aside class="admin-sidebar" id="admin-sidebar">
     <div class="sidebar-content">
         <nav class="sidebar-nav">
+            @if (Auth::check())
+                <div class="px-3 py-2 mb-2 small text-muted border-bottom">
+                    <i class="bi bi-person-badge me-1"></i> {{ Auth::user()->name }}
+                    <span class="badge bg-primary ms-1">{{ Auth::user()->role }}</span>
+                </div>
+            @endif
             <ul class="nav flex-column">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
@@ -27,12 +33,14 @@
                         <span>Data Analyst</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}">
-                        <i class="bi bi-people"></i>
-                        <span>Data User</span>
-                    </a>
-                </li>
+                @if (Auth::user()?->role === 'Admin')
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}" href="{{ route('user.index') }}">
+                            <i class="bi bi-people"></i>
+                            <span>Data User</span>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('supplier.*') ? 'active' : '' }}" href="{{ route('supplier.index') }}">
                         <i class="bi bi-truck"></i>

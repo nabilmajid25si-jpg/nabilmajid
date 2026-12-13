@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Notifications\OrderCreated;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -28,7 +29,14 @@ class OrderController extends Controller
             'status' => 'required|in:Pending,Processing,Completed,Cancelled',
         ]);
 
-        Order::create($data);
+        $order = Order::create($data);
+
+        // Email custom: konfirmasi ke user yang membuat order (gagal kirim tidak membatalkan order)
+        try {
+            $request->user()->notify(new OrderCreated($order));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         return redirect()->route('order.index')->with('success', 'Penambahan Data Berhasil!');
     }

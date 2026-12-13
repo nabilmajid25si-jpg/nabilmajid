@@ -20,6 +20,26 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'role' => 'Admin',
+        ]);
+
+    
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'role' => 'Admin',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Mitra Contoh',
+            'email' => 'mitra@example.com',
+            'role' => 'Mitra',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Pelanggan Contoh',
+            'email' => 'pelanggan@example.com',
+            'role' => 'Pelanggan',
         ]);
 
         $this->call(SupplierSeeder::class);

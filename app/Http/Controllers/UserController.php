@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -25,11 +26,15 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
+            'role'     => 'required|in:Admin,Pelanggan,Mitra',
         ]);
 
         $data['password'] = Hash::make($request->password);
 
-        User::create($data);
+        $user = User::create($data);
+
+        // Kirim notifikasi email ke user baru
+        $user->notify(new WelcomeUser());
 
         return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
     }
@@ -51,6 +56,7 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => "required|email|unique:users,email,{$id}",
             'password' => 'nullable|min:8|confirmed',
+            'role'     => 'required|in:Admin,Pelanggan,Mitra',
         ]);
 
         // Password hanya diganti kalau diisi

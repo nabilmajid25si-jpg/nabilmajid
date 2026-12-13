@@ -51,6 +51,17 @@
                         <input type="password" id="password_confirmation" name="password_confirmation" class="form-control">
                     </div>
                 </div>
+                <div class="col-lg-6">
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select id="role" name="role" class="form-select @error('role') is-invalid @enderror">
+                            @foreach (['Admin', 'Pelanggan', 'Mitra'] as $role)
+                                <option value="{{ $role }}" {{ old('role', $dataUser->role) === $role ? 'selected' : '' }}>{{ $role }}</option>
+                            @endforeach
+                        </select>
+                        @error('role')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                </div>
             </div>
             <div class="mt-2">
                 <button type="submit" class="btn btn-info">Simpan Perubahan</button>

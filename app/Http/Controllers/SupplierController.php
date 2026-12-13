@@ -98,7 +98,7 @@ class SupplierController extends Controller
 
         return redirect()->route('supplier.index')->with('success', 'Data Berhasil Dihapus!');
     }
-
+     
     private function validated(Request $request): array
     {
         $data = $request->validate([

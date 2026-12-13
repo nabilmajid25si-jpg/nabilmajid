@@ -19,6 +19,7 @@
                     <tr>
                         <th class="border-0">Nama</th>
                         <th class="border-0">Email</th>
+                        <th class="border-0">Role</th>
                         <th class="border-0">Dibuat</th>
                         <th class="border-0">Action</th>
                     </tr>
@@ -28,6 +29,7 @@
                         <tr>
                             <td>{{ $item->name }}</td>
                             <td>{{ $item->email }}</td>
+                            <td><span class="badge bg-secondary">{{ $item->role }}</span></td>
                             <td>{{ $item->created_at?->format('d M Y') }}</td>
                             <td class="text-nowrap">
                                 <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm">
@@ -44,7 +46,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">Belum ada data.</td>
+                            <td colspan="5" class="text-center text-muted py-4">Belum ada data.</td>
                         </tr>
                     @endforelse
                 </tbody>
