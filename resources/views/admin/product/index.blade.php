@@ -17,6 +17,7 @@
             <table id="table-product" class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
+                            <th class="border-0">Gambar</th>
                             <th class="border-0">Nama Produk</th>
                             <th class="border-0">SKU</th>
                             <th class="border-0">Kategori</th>
@@ -29,6 +30,14 @@
                 <tbody>
                     @forelse ($dataProduct as $item)
                         <tr>
+                            <td>
+                                @if ($item->images->count())
+                                    <img src="{{ $item->images->first()->url }}" alt="{{ $item->name }}" class="rounded" style="width:48px;height:48px;object-fit:cover;">
+                                    @if ($item->images->count() > 1)<span class="badge bg-secondary">+{{ $item->images->count() - 1 }}</span>@endif
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
                             <td>{{ $item->name }}</td>
                             <td>{{ $item->sku }}</td>
                             <td>{{ $item->category }}</td>
@@ -50,7 +59,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center text-muted py-4">Belum ada data.</td>
+                            <td colspan="8" class="text-center text-muted py-4">Belum ada data.</td>
                         </tr>
                     @endforelse
                 </tbody>

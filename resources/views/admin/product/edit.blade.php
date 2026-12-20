@@ -19,7 +19,7 @@
 
 <div class="card border-0 shadow-sm">
     <div class="card-body">
-        <form action="{{ route('product.update', $dataProduct->product_id) }}" method="POST">
+        <form action="{{ route('product.update', $dataProduct->product_id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="row">
@@ -67,6 +67,34 @@
                                 <option value="Inactive" @selected(old('status', $dataProduct->status) == 'Inactive')>Inactive</option>
                             </select>
                             @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                    </div>
+                    @if ($dataProduct->images->count())
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label class="form-label">Gambar Saat Ini <small class="text-muted">(centang untuk menghapus)</small></label>
+                            <div class="d-flex flex-wrap gap-3">
+                                @foreach ($dataProduct->images as $image)
+                                    <label class="border rounded p-1 text-center" style="width:120px;cursor:pointer;">
+                                        <img src="{{ $image->url }}" alt="Gambar produk" class="img-fluid rounded" style="height:90px;width:100%;object-fit:cover;">
+                                        <span class="d-block small mt-1">
+                                            <input type="checkbox" name="remove_images[]" value="{{ $image->id }}" class="form-check-input me-1">Hapus
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                    @endif
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label for="images" class="form-label">Tambah Gambar</label>
+                            <input type="file" id="images" name="images[]" multiple accept="image/png,image/jpeg,image/webp" class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                            @error('images')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            @foreach ($errors->get('images.*') as $messages)
+                                @foreach ($messages as $message)<div class="invalid-feedback d-block">{{ $message }}</div>@endforeach
+                            @endforeach
+                            <div class="form-text">Bisa pilih lebih dari 1 gambar (jpg, jpeg, png, webp, maks 2 MB per gambar).</div>
                         </div>
                     </div>
             </div>

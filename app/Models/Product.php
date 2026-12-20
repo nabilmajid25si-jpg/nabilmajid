@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -18,4 +19,10 @@ class Product extends Model
         'stock',
         'status',
     ];
+
+    /** Satu produk punya banyak gambar (MULTIPLE UPLOAD). */
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class, 'product_id', 'product_id');
+    }
 }

@@ -10,6 +10,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PasokanController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\KatalogController;
 
 // Guest
 Route::get('/', [AuthController::class, 'home'])->name('home');
@@ -42,6 +44,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Guest: Pasokan (data CRUD Pembelian [Eloquent] + Supplier [Query Builder])
 Route::get('/pasokan', [PasokanController::class, 'index'])->name('pasokan.index');
 
+// Guest: Katalog Produk (galeri multiple upload)
+Route::get('/produk', [KatalogController::class, 'index'])->name('produk.index');
+
 Route::get('/matakuliah', [MatakuliahController::class, 'index']);
 
 Route::get('/matakuliah/{kode}', [MatakuliahController::class, 'show']);
@@ -51,6 +56,13 @@ Route::view('/admin', 'admin.dashboard')
     ->middleware('checkislogin');
 
 Route::prefix('admin')->middleware(['auth'])->group(function () {
+    // Profile (single upload foto) - semua user yang login boleh mengubah fotonya sendiri
+
+    
+    Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('profile/photo', [ProfileController::class, 'destroy'])->name('profile.photo.destroy');
+
     // Hanya Admin yang boleh mengelola data user
     Route::middleware(['checkrole:Admin'])->group(function () {
         Route::resource('user', UserController::class);

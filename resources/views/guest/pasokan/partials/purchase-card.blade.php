@@ -3,6 +3,9 @@
      Param: $purchase --}}
 <div class="col-md-6" data-aos="fade-up">
   <article class="card h-100 border-0 shadow-sm">
+    @if ($purchase->product && $purchase->product->images->first())
+      <img src="{{ $purchase->product->images->first()->url }}" class="card-img-top" style="height:160px;object-fit:cover;" alt="{{ $purchase->product->name }}">
+    @endif
     <div class="card-body">
       <a href="{{ route('pasokan.index', ['supplier' => $purchase->supplier_id]) }}" class="badge bg-primary text-decoration-none mb-2">
         {{ $purchase->supplier->name ?? 'Supplier dihapus' }}

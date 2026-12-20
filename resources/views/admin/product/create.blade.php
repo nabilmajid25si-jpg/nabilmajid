@@ -19,7 +19,7 @@
 
 <div class="card border-0 shadow-sm">
     <div class="card-body">
-        <form action="{{ route('product.store') }}" method="POST">
+        <form action="{{ route('product.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="row">
                     <div class="col-lg-4 col-sm-6">
@@ -66,6 +66,17 @@
                                 <option value="Inactive" @selected(old('status') == 'Inactive')>Inactive</option>
                             </select>
                             @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label for="images" class="form-label">Gambar Produk</label>
+                            <input type="file" id="images" name="images[]" multiple accept="image/png,image/jpeg,image/webp" class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                            @error('images')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            @foreach ($errors->get('images.*') as $messages)
+                                @foreach ($messages as $message)<div class="invalid-feedback d-block">{{ $message }}</div>@endforeach
+                            @endforeach
+                            <div class="form-text">Bisa pilih lebih dari 1 gambar (jpg, jpeg, png, webp, maks 2 MB per gambar).</div>
                         </div>
                     </div>
             </div>

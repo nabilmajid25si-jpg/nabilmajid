@@ -31,7 +31,7 @@ class PasokanController extends Controller
             ->get();
 
         // [ELOQUENT] data Pembelian (CRUD 1) + relasi supplier & product, difilter per supplier
-        $data['purchases'] = Purchase::with(['supplier', 'product'])
+        $data['purchases'] = Purchase::with(['supplier', 'product.images'])
             ->received()
             ->when($supplierId, fn ($q) => $q->where('supplier_id', $supplierId))
             ->latest('purchase_date')
